@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mi cuenta | Costa Clara</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header class="cabecera">
+    <div class="contenedor barra">
+        <a th:href="@{/}" class="logo">
+            Costa Clara
+            <small>HOTELES</small>
+        </a>
+
+        <nav>
+            <a th:href="@{/}">Inicio</a>
+            <a th:href="@{/catalogo}">Buscar habitación</a>
+            <a th:href="@{/perfil}">Mi cuenta</a>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="boton">
+                    Cerrar sesión
+                </button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<main class="contenedor">
+
+    <!-- Datos personales -->
+    <section class="perfil-tarjeta">
+
+        <h1>Mi cuenta</h1>
+        <p class="perfil-subtitulo">
+            Aquí puedes consultar tus datos personales.
+        </p>
+
+        <div class="perfil-dato">
+            <span>Nombre completo</span>
+            <strong th:text="${usuario.nombre}"></strong>
+        </div>
+
+        <div class="perfil-dato">
+            <span>Correo electrónico</span>
+            <strong th:text="${usuario.correoElectronico}"></strong>
+        </div>
+
+        <div class="perfil-dato">
+            <span>Tipo de cuenta</span>
+            <strong th:text="${usuario.rol}"></strong>
+        </div>
+
+        <div class="perfil-dato">
+            <span>Estado de la cuenta</span>
+            <strong th:text="${usuario.estado ? 'Activa' : 'Desactivada'}"></strong>
+        </div>
+
+        <a th:href="@{/catalogo}" class="boton perfil-boton">
+            Buscar habitaciones
+        </a>
+
+    </section>
+
+    <!-- Reservas del cliente -->
+    <section class="perfil-tarjeta"
+             th:if="${usuario.rol == 'CLIENTE'}">
+
+        <h2>Mis reservas</h2>
+        <p class="perfil-subtitulo">
+            Consulta aquí tus reservas de habitaciones.
+        </p>
+
+        <p th:if="${reservas.isEmpty()}">
+            Todavía no tienes ninguna reserva.
+        </p>
+
+        <div th:each="reserva : ${reservas}"
+             style="border: 1px solid #dce3e8;
+                    border-radius: 8px;
+                    padding: 20px;
+                    margin-bottom: 15px;">
+
+            <h3 th:text="${reserva.habitacion.hotel.nombre}"></h3>
+
+            <div class="perfil-dato">
+                <span>Número de reserva</span>
+                <strong th:text="${reserva.id}"></strong>
+            </div>
+
+            <div class="perfil-dato">
+                <span>Habitación</span>
+                <strong th:text="${reserva.habitacion.numero}"></strong>
+            </div>
+
+            <div class="perfil-dato">
+                <span>Fecha de entrada</span>
+                <strong th:text="${reserva.fechaEntrada}"></strong>
+            </div>
+
+            <div class="perfil-dato">
+                <span>Fecha de salida</span>
+                <strong th:text="${reserva.fechaSalida}"></strong>
+            </div>
+
+            <div class="perfil-dato">
+                <span>Número de huéspedes</span>
+                <strong th:text="${reserva.numeroHuespedes}"></strong>
+            </div>
+
+            <div class="perfil-dato">
+                <span>Precio por noche</span>
+                <strong>
+                    <span th:text="${reserva.precioPorNoche}"></span> €
+                </strong>
+            </div>
+
+            <div class="perfil-dato">
+                <span>Importe total</span>
+                <strong>
+                    <span th:text="${reserva.importeTotal}"></span> €
+                </strong>
+            </div>
+
+            <div class="perfil-dato">
+                <span>Estado</span>
+                <strong th:text="${reserva.estado}"></strong>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

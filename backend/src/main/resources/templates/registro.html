@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Registro</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="page-container">
+
+    <h1>Registrarse</h1>
+
+    <!-- Mostramos los mensajes de error o confirmación -->
+    <p th:if="${error}" th:text="${error}"></p>
+    <p th:if="${mensaje}" th:text="${mensaje}"></p>
+
+    <!-- Formulario para registrar usuarios -->
+    <form th:action="@{/registro}" method="post">
+
+        <label>Nombre:</label>
+        <input type="text" name="nombre" required>
+
+        <label>Correo electrónico:</label>
+        <input type="email" name="correoElectronico" required>
+
+        <label>Contraseña:</label>
+        <input type="password" name="contrasena" required>
+
+        <label>Confirmar contraseña:</label>
+        <input type="password" name="confirmarContrasena" required>
+
+        <button type="submit">Registrarse</button>
+    </form>
+
+    <!-- Enlaces para iniciar sesión o volver al inicio -->
+    <p>
+        ¿Ya tienes cuenta?
+        <a th:href="@{/login}">Inicia sesión</a>
+    </p>
+
+    <a th:href="@{/}">Volver al inicio</a>
+
+</main>
+<footer class="site-footer">COSTA CLARA Hotels · Una estancia para recordar</footer>
+</body>
+</html>

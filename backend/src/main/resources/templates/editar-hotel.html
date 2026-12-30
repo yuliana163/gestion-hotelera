@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Editar hotel</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="page-container">
+    <h1>Editar hotel</h1>
+
+    <!-- Mostramos el error si los datos no son correctos -->
+    <p th:if="${error}" th:text="${error}"></p>
+
+    <!-- Formulario para modificar los datos del hotel -->
+    <form th:action="@{/hoteles/modificar}" th:object="${hotel}" method="post">
+
+        <!-- Guardamos el ID del hotel que estamos editando -->
+        <input type="hidden" th:field="*{id}">
+
+        <label>Nombre:</label>
+        <input type="text" th:field="*{nombre}" required>
+
+        <label>Ubicación:</label>
+        <input type="text" th:field="*{ubicacion}" required>
+
+        <label>Estrellas:</label>
+        <input type="number" th:field="*{categoria}" required>
+
+        <label>
+            <input type="checkbox" th:field="*{estado}">
+            Activo
+        </label>
+
+        <button type="submit">Guardar cambios</button>
+    </form>
+
+    <!-- Volvemos a la página principal -->
+    <a th:href="@{/}">Volver</a>
+</main>
+<footer class="site-footer">COSTA CLARA Hotels · Una estancia para recordar</footer>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Gestión de habitaciones</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="page-container">
+    <h1>GESTIÓN DE HABITACIONES</h1>
+    <!-- Mostramos los errores y mensajes de éxito -->
+    <p th:if="${error}" th:text="${error}" style="color:red;"></p>
+    <p th:if="${mensaje}" th:text="${mensaje}" style="color:green;"></p>
+
+    <h2>Añadir habitación</h2>
+    <!-- Formulario para crear una habitación -->
+    <form th:action="@{/gestion-habitaciones/guardar}" method="post">
+        <label>ID:</label>
+        <input type="number" name="id" required>
+        <br><br>
+        <label>Número:</label>
+        <input type="number" name="numero" min="1" required>
+        <br><br>
+        <label>Tipo:</label>
+        <input type="text" name="tipo" required>
+        <br><br>
+        <label>Capacidad máxima:</label>
+        <input type="number" name="capacidadMaxima" min="1" required>
+        <br><br>
+        <label>Precio por noche:</label>
+        <input type="number" name="precioPorNoche" min="0.01" step="0.01" required>
+        <br><br>
+        <label>Descripción:</label>
+        <input type="text" name="descripcion">
+        <br><br>
+        <label>Hotel:</label>
+        <select name="hotelId" required>
+            <option value="">Selecciona un hotel</option>
+            <option th:each="hotel : ${hoteles}" th:value="${hotel.id}" th:text="${hotel.nombre}"></option>
+        </select>
+        <br><br>
+        <label>
+            <input type="checkbox" name="estado" value="true">
+            Activa
+        </label>
+        <br><br>
+        <button type="submit">Guardar habitación</button>
+    </form>
+
+    <h2>Listado de habitaciones</h2>
+    <!-- Mostramos las habitaciones guardadas -->
+    <table border="1">
+        <tr>
+            <th>Número</th>
+            <th>Tipo</th>
+            <th>Capacidad máxima</th>
+            <th>Precio por noche</th>
+            <th>Descripción</th>
+            <th>Estado</th>
+            <th>Hotel</th>
+            <th>Acciones</th>
+        </tr>
+        <tr th:each="habitacion : ${habitaciones}">
+            <td th:text="${habitacion.numero}"></td>
+            <td th:text="${habitacion.tipo}"></td>
+            <td th:text="${habitacion.capacidadMaxima}"></td>
+            <td th:text="${habitacion.precioPorNoche}"></td>
+            <td th:text="${habitacion.descripcion}"></td>
+            <td th:text="${habitacion.estado}"></td>
+            <td th:text="${habitacion.hotel.nombre}"></td>
+            <td>
+                <!-- Botón para editar la habitación -->
+                <a th:href="@{/gestion-habitaciones/editar/{id}(id=${habitacion.id})}">Editar</a>
+                <!-- Botón para eliminar la habitación -->
+                <form th:action="@{/gestion-habitaciones/eliminar/{id}(id=${habitacion.id})}" method="post">
+                    <button type="submit">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+    <br>
+    <!-- Volvemos a la página principal -->
+    <a th:href="@{/}">Volver al inicio</a>
+</main>
+<footer class="site-footer">COSTA CLARA Hotels · Una estancia para recordar</footer>
+</body>
+</html>

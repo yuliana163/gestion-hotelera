@@ -1,0 +1,23 @@
+# Dependencias y compilaciones
+**/node_modules/
+**/target/
+**/dist/
+**/.angular/
+**/coverage/
+
+# Configuración privada y credenciales
+.env
+.env.*
+!.env.example
+**/application-local.properties
+**/application-local.yml
+*.log
+
+# Editores y sistema
+**/.idea/
+**/.vscode/
+**/.settings/
+**/.project
+**/.classpath
+.DS_Store
+Thumbs.db

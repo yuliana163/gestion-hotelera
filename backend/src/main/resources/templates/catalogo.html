@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Catálogo de habitaciones | Costa Clara</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="page-container">
+    <h1>Catálogo de habitaciones</h1>
+    <p>Encuentra una habitación según tus preferencias.</p>
+    <h2>Buscar habitaciones</h2>
+    <form th:action="@{/catalogo}" method="get">
+        <div class="form-grid">
+            <label>
+                Hotel:
+                <select name="hotelId">
+                    <option value="">Todos los hoteles</option>
+                    <option th:each="hotel : ${hoteles}" th:if="${hotel.estado}" th:value="${hotel.id}" th:text="${hotel.nombre}" th:selected="${hotelId != null and hotelId == hotel.id}"></option>
+                </select>
+            </label>
+            <label>
+                Tipo de habitación:
+                <select name="tipo">
+                    <option value="">Todos los tipos</option>
+                    <option value="Individual" th:selected="${tipo == 'Individual'}">Individual</option>
+                    <option value="Doble" th:selected="${tipo == 'Doble'}">Doble</option>
+                    <option value="Suite" th:selected="${tipo == 'Suite'}">Suite</option>
+                </select>
+            </label>
+            <label>
+                Número de huéspedes:
+                <input type="number" name="capacidad" min="1" placeholder="Ejemplo: 2" th:value="${capacidad}">
+            </label>
+            <label>
+                Precio mínimo (€):
+                <input type="number" name="precioMin" min="0" step="0.01" th:value="${precioMin}">
+            </label>
+            <label>
+                Precio máximo (€):
+                <input type="number" name="precioMax" min="0" step="0.01" th:value="${precioMax}">
+            </label>
+            <label>
+                Ordenar por precio:
+                <select name="orden">
+                    <option value="asc" th:selected="${orden == 'asc'}">Menor a mayor</option>
+                    <option value="desc" th:selected="${orden == 'desc'}">Mayor a menor</option>
+                </select>
+            </label>
+            <label>
+                Fecha de entrada:
+                <input type="date" name="fechaEntrada" th:value="${fechaEntrada}">
+            </label>
+            <label>
+                Fecha de salida:
+                <input type="date" name="fechaSalida" th:value="${fechaSalida}">
+            </label>
+        </div>
+        <br>
+        <button type="submit" class="button">Buscar habitaciones</button>
+        <a th:href="@{/catalogo}" class="button button-outline">Limpiar filtros</a>
+    </form>
+    <h2>Resultados de la búsqueda</h2>
+    <p class="notice error" th:if="${error}" th:text="${error}"></p>
+    <p th:if="${habitaciones.isEmpty() and error == null}">No se han encontrado habitaciones con esos filtros.</p>
+    <table th:if="${!habitaciones.isEmpty()}">
+        <thead>
+            <tr>
+                <th>Hotel</th>
+                <th>Ubicación</th>
+                <th>Habitación</th>
+                <th>Tipo</th>
+                <th>Capacidad</th>
+                <th>Precio/noche</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="habitacion : ${habitaciones}">
+                <td th:text="${habitacion.hotel.nombre}"></td>
+                <td th:text="${habitacion.hotel.ubicacion}"></td>
+                <td th:text="${habitacion.numero}"></td>
+                <td th:text="${habitacion.tipo}"></td>
+                <td th:text="${habitacion.capacidadMaxima}"></td>
+                <td>
+                    <strong><span th:text="${habitacion.precioPorNoche}"></span> €</strong>
+                </td>
+                <td th:text="${habitacion.descripcion}"></td>
+                <td>
+                    <!-- Ver información completa de la habitación -->
+                    <a class="button button-outline" th:href="@{/catalogo/habitacion/{id}(id=${habitacion.id})}">Ver detalles</a>
+                    <!-- Reservar la habitación -->
+                    <a class="button" th:href="@{/reservas/nueva/{id}(id=${habitacion.id})}">Reservar</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <br>
+    <a th:href="@{/}">Volver al inicio</a>
+</main>
+<footer class="site-footer">COSTA CLARA Hotels · Una estancia para recordar</footer>
+</body>
+</html>

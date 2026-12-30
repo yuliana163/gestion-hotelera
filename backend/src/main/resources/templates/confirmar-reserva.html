@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Confirmar reserva | Costa Clara</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="page-container">
+    <h1>Confirmar reserva</h1>
+    <p>Revisa los datos antes de guardar tu reserva.</p>
+    <p th:if="${error}" class="notice error" th:text="${error}"></p>
+    <p><strong>Hotel:</strong> <span th:text="${reserva.habitacion.hotel.nombre}"></span></p>
+    <p><strong>Habitación:</strong> <span th:text="${reserva.habitacion.numero}"></span></p>
+    <p><strong>Entrada:</strong> <span th:text="${reserva.fechaEntrada}"></span></p>
+    <p><strong>Salida:</strong> <span th:text="${reserva.fechaSalida}"></span></p>
+    <p><strong>Huéspedes:</strong> <span th:text="${reserva.numeroHuespedes}"></span></p>
+    <p><strong>Precio por noche:</strong> <span th:text="${reserva.habitacion.precioPorNoche}"></span> €</p>
+    <form th:action="@{/reservas/confirmar}" method="post">
+        <button type="submit" class="button">Confirmar reserva</button>
+    </form>
+    <a th:href="@{/catalogo}" class="button button-outline">Volver al catálogo</a>
+</main>
+<footer class="site-footer">COSTA CLARA Hotels · Una estancia para recordar</footer>
+</body>
+</html>

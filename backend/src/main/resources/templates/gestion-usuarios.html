@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Gestión de usuarios | Costa Clara</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="page-container">
+    <h1>Gestión de usuarios</h1>
+    <p th:if="${error}" th:text="${error}"></p>
+    <p th:if="${mensaje}" th:text="${mensaje}"></p>
+    <p><a class="button" th:href="@{/admin/crear-usuario}">Crear administrador</a></p>
+    <table>
+        <thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody>
+            <tr th:each="usuario : ${usuarios}">
+                <td th:text="${usuario.nombre}"></td>
+                <td th:text="${usuario.correoElectronico}"></td>
+                <td th:text="${usuario.rol}"></td>
+                <td th:text="${usuario.estado ? 'Activa' : 'Desactivada'}"></td>
+                <td>
+                    <form th:if="${usuario.estado}" th:action="@{/admin/desactivar-usuario}" method="post">
+                        <input type="hidden" name="correo" th:value="${usuario.correoElectronico}">
+                        <button type="submit">Desactivar</button>
+                    </form>
+                    <form th:unless="${usuario.estado}" th:action="@{/admin/activar-usuario}" method="post">
+                        <input type="hidden" name="correo" th:value="${usuario.correoElectronico}">
+                        <button type="submit">Activar</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <a th:href="@{/}">Volver al inicio</a>
+</main>
+<footer class="site-footer">COSTA CLARA Hotels · Una estancia para recordar</footer>
+</body>
+</html>

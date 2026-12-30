@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestión de reservas | Costa Clara</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="page-container">
+
+    <h1>Gestión de reservas</h1>
+    <p>Consulta las reservas de los clientes y administra sus estados.</p>
+
+    <!-- Mensajes -->
+    <p th:if="${mensaje}"
+       th:text="${mensaje}"
+       style="color: green;"></p>
+
+    <p th:if="${error}"
+       th:text="${error}"
+       class="notice error"></p>
+
+    <!-- Filtros de reservas -->
+    <h2>Buscar reservas</h2>
+
+    <form th:action="@{/admin/reservas}" method="get">
+
+        <div class="form-grid">
+
+            <label>
+                Hotel:
+                <select name="hotelId">
+                    <option value="">Todos los hoteles</option>
+
+                    <option th:each="hotel : ${hoteles}"
+                            th:value="${hotel.id}"
+                            th:text="${hotel.nombre}"
+                            th:selected="${hotelId != null and hotelId == hotel.id}">
+                    </option>
+                </select>
+            </label>
+
+            <label>
+                Habitación:
+                <select name="habitacionId">
+                    <option value="">Todas las habitaciones</option>
+
+                    <option th:each="habitacion : ${habitaciones}"
+                            th:value="${habitacion.id}"
+                            th:text="${habitacion.hotel.nombre + ' - Hab. ' + habitacion.numero}"
+                            th:selected="${habitacionId != null and habitacionId == habitacion.id}">
+                    </option>
+                </select>
+            </label>
+
+            <label>
+                Correo del cliente:
+                <input type="text"
+                       name="cliente"
+                       placeholder="Buscar por correo"
+                       th:value="${cliente}">
+            </label>
+
+            <label>
+                Estado:
+                <select name="estado">
+                    <option value="">Todos los estados</option>
+
+                    <option value="PENDIENTE"
+                            th:selected="${estado == 'PENDIENTE'}">
+                        Pendiente
+                    </option>
+
+                    <option value="CONFIRMADA"
+                            th:selected="${estado == 'CONFIRMADA'}">
+                        Confirmada
+                    </option>
+
+                    <option value="CANCELADA"
+                            th:selected="${estado == 'CANCELADA'}">
+                        Cancelada
+                    </option>
+
+                    <option value="FINALIZADA"
+                            th:selected="${estado == 'FINALIZADA'}">
+                        Finalizada
+                    </option>
+                </select>
+            </label>
+
+        </div>
+
+        <br>
+
+        <button type="submit" class="button">
+            Buscar reservas
+        </button>
+
+        <a th:href="@{/admin/reservas}"
+           class="button button-outline">
+            Limpiar filtros
+        </a>
+
+    </form>
+
+    <!-- Sin reservas -->
+    <p th:if="${reservas.isEmpty()}">
+        No se han encontrado reservas.
+    </p>
+
+    <!-- Tabla de reservas -->
+    <table th:if="${!reservas.isEmpty()}">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Hotel</th>
+                <th>Habitación</th>
+                <th>Entrada</th>
+                <th>Salida</th>
+                <th>Huéspedes</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="reserva : ${reservas}">
+
+                <td th:text="${reserva.id}"></td>
+
+                <td th:text="${reserva.cliente.correoElectronico}"></td>
+
+                <td th:text="${reserva.habitacion.hotel.nombre}"></td>
+
+                <td th:text="${reserva.habitacion.numero}"></td>
+
+                <td th:text="${reserva.fechaEntrada}"></td>
+
+                <td th:text="${reserva.fechaSalida}"></td>
+
+                <td th:text="${reserva.numeroHuespedes}"></td>
+
+                <td>
+                    <span th:text="${reserva.importeTotal}"></span> €
+                </td>
+
+                <td>
+                    <strong th:text="${reserva.estado}"></strong>
+                </td>
+
+                <td>
+
+                    <!-- Confirmar reserva pendiente -->
+                    <form th:if="${reserva.estado == 'PENDIENTE'}"
+                          th:action="@{/admin/reservas/estado}"
+                          method="post">
+
+                        <input type="hidden"
+                               name="id"
+                               th:value="${reserva.id}">
+
+                        <input type="hidden"
+                               name="estado"
+                               value="CONFIRMADA">
+
+                        <button type="submit" class="button">
+                            Confirmar
+                        </button>
+                    </form>
+
+                    <!-- Cancelar reserva -->
+                    <form th:if="${reserva.estado == 'PENDIENTE'
+                            or (reserva.estado == 'CONFIRMADA'
+                            and reserva.fechaEntrada.isAfter(T(java.time.LocalDate).now()))}"
+                          th:action="@{/admin/reservas/estado}"
+                          method="post">
+
+                        <input type="hidden"
+                               name="id"
+                               th:value="${reserva.id}">
+
+                        <input type="hidden"
+                               name="estado"
+                               value="CANCELADA">
+
+                        <button type="submit"
+                                class="button button-danger">
+                            Cancelar
+                        </button>
+                    </form>
+
+                    <!-- Finalizar reserva -->
+                    <form th:if="${reserva.estado == 'CONFIRMADA'
+                            and !reserva.fechaSalida.isAfter(T(java.time.LocalDate).now())}"
+                          th:action="@{/admin/reservas/estado}"
+                          method="post">
+
+                        <input type="hidden"
+                               name="id"
+                               th:value="${reserva.id}">
+
+                        <input type="hidden"
+                               name="estado"
+                               value="FINALIZADA">
+
+                        <button type="submit" class="button">
+                            Finalizar
+                        </button>
+                    </form>
+
+                    <span th:if="${reserva.estado == 'CANCELADA'
+                            or reserva.estado == 'FINALIZADA'}">
+                        Sin acciones
+                    </span>
+
+                </td>
+
+            </tr>
+        </tbody>
+
+    </table>
+
+    <a th:href="@{/}" class="button button-outline">
+        Volver al inicio
+    </a>
+
+</main>
+
+<footer class="site-footer">
+    COSTA CLARA Hotels · Una estancia para recordar
+</footer>
+
+</body>
+</html>

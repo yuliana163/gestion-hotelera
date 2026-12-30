@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="site-header" th:fragment="header">
+  <div class="nav-inner">
+    <a class="brand" th:href="@{/}">Costa Clara <small>HOTELES</small></a>
+    <nav class="nav-links" aria-label="Menú principal">
+      <a th:href="@{/}">Inicio</a>
+      <a th:href="@{/catalogo}">Buscar habitación</a>
+      <a th:href="@{/admin}" th:if="${esAdmin}">Administración</a>
+      <a th:href="@{/gestion-habitaciones}" th:if="${esAdmin}">Gestionar habitaciones</a>
+      <a th:href="@{/admin/usuarios}" th:if="${esAdmin}">Usuarios</a>
+      <a th:href="@{/admin/reservas}" th:if="${esAdmin}">Gestionar reservas</a>
+    </nav>
+    <div class="nav-account">
+      <a th:href="@{/login}" th:if="${!autenticado}">Entrar</a>
+      <a th:href="@{/registro}" class="nav-cta" th:if="${!autenticado}">Registrarse</a>
+      <a th:href="@{/perfil}" th:if="${autenticado}">Mi cuenta</a>
+      <form th:if="${autenticado}" th:action="@{/logout}" method="post"><button class="nav-logout" type="submit">Cerrar sesión</button></form>
+    </div>
+  </div>
+</header>
+</body>
+</html>

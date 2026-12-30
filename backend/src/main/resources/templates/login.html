@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Iniciar sesión</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="page-container">
+
+    <h1>Iniciar sesión</h1>
+
+    <!-- Mensaje cuando los datos son incorrectos -->
+    <p th:if="${param.error}">
+        Credenciales incorrectas.
+    </p>
+
+    <p th:if="${param.registrado}">Cuenta creada correctamente. Ya puedes iniciar sesión.</p>
+
+    <!-- Mensaje cuando cerramos sesión -->
+    <p th:if="${param.salida}">
+        Has cerrado sesión.
+    </p>
+
+    <!-- Formulario de inicio de sesión -->
+    <form th:action="@{/login}" method="post">
+
+        <label>Correo electrónico:</label>
+        <input type="email" name="username" required>
+
+        <label>Contraseña:</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Entrar</button>
+    </form>
+
+    <!-- Enlace para registrarse -->
+    <p>
+        ¿No tienes cuenta?
+        <a th:href="@{/registro}">Regístrate</a>
+    </p>
+
+    <!-- Volver al inicio -->
+    <a th:href="@{/}">Volver al inicio</a>
+
+</main>
+<footer class="site-footer">COSTA CLARA Hotels · Una estancia para recordar</footer>
+</body>
+</html>

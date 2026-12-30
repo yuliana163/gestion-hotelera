@@ -1,0 +1,38 @@
+<header>
+  <a class="marca" href="/">Gestión hotelera</a>
+  <nav aria-label="Navegación principal"><a href="http://localhost:8080/catalogo">Reservar</a><a href="http://localhost:8080/login">Iniciar sesión</a></nav>
+</header>
+<main>
+  <h1>Encuentra tu próxima habitación</h1>
+  <p>Consulta las habitaciones de nuestros hoteles.</p>
+  <label for="hotel">Filtrar por hotel</label>
+  <select id="hotel" #filtroHotel [value]="hotel()" (change)="hotel.set(filtroHotel.value)">
+    <option value="">Todos los hoteles</option>
+    @for (nombre of hoteles(); track nombre) {
+      <option [value]="nombre">{{ nombre }}</option>
+    }
+  </select>
+  @if (cargando()) {
+    <p role="status">Cargando habitaciones...</p>
+  } @else if (error()) {
+    <p role="alert">No se ha podido conectar con el servidor. Comprueba que el backend esté iniciado.</p>
+    <button type="button" (click)="cargarHabitaciones()">Reintentar</button>
+  } @else {
+    <section class="habitaciones" aria-label="Habitaciones">
+      @for (h of visibles(); track h.id) {
+        <article>
+          <p class="hotel">{{ h.hotel.nombre }} · {{ h.hotel.ubicacion }}</p>
+          <h2>{{ h.tipo }} · Habitación {{ h.numero }}</h2>
+          <p>{{ h.descripcion }}</p>
+          <p>Capacidad: {{ h.capacidadMaxima }} personas</p>
+          <div class="pie">
+            <strong>{{ h.precioPorNoche | currency:'EUR' }} / noche</strong>
+            <a [href]="'http://localhost:8080/reservas/nueva/' + h.id">Reservar</a>
+          </div>
+        </article>
+      } @empty {
+        <p>No hay habitaciones activas para este hotel.</p>
+      }
+    </section>
+  }
+</main>

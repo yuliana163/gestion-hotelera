@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Editar habitación</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="page-container">
+
+    <h1>EDITAR HABITACIÓN</h1>
+
+    <!-- Mostramos los errores -->
+    <p th:if="${error}" th:text="${error}"></p>
+
+    <!-- Formulario para modificar la habitación -->
+    <form th:action="@{/gestion-habitaciones/modificar}"
+          th:object="${habitacion}" method="post">
+
+        <!-- Guardamos el ID de la habitación -->
+        <input type="hidden" th:field="*{id}">
+
+        <label>Número:</label>
+        <input type="number" th:field="*{numero}" min="1" required>
+        <br><br>
+
+        <label>Tipo:</label>
+        <input type="text" th:field="*{tipo}" required>
+        <br><br>
+
+        <label>Capacidad máxima:</label>
+        <input type="number" th:field="*{capacidadMaxima}" min="1" required>
+        <br><br>
+
+        <label>Precio por noche:</label>
+        <input type="number" th:field="*{precioPorNoche}"
+               min="0.01" step="0.01" required>
+        <br><br>
+
+        <label>Descripción:</label>
+        <input type="text" th:field="*{descripcion}">
+        <br><br>
+
+        <label>Hotel:</label>
+        <select name="hotelId" required>
+            <option th:each="hotel : ${hoteles}"
+                    th:value="${hotel.id}"
+                    th:text="${hotel.nombre}"
+                    th:selected="${habitacion.hotel != null and habitacion.hotel.id == hotel.id}">
+            </option>
+        </select>
+        <br><br>
+
+        <label>
+            <input type="checkbox" th:field="*{estado}">
+            Activa
+        </label>
+        <br><br>
+
+        <button type="submit">Guardar cambios</button>
+    </form>
+
+    <br>
+    <a th:href="@{/gestion-habitaciones}">Volver a habitaciones</a>
+
+</main>
+<footer class="site-footer">COSTA CLARA Hotels · Una estancia para recordar</footer>
+</body>
+</html>

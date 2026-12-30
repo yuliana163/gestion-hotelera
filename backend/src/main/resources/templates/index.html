@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Costa Clara | Inicio</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+  <div th:replace="~{fragments/header :: header}"></div>
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Encuentra tu habitación ideal</h1>
+      <p>Consulta nuestros hoteles, compara habitaciones y reserva de forma sencilla.</p>
+      <a class="button button-light" th:href="@{/catalogo}">Buscar una habitación</a>
+    </div>
+  </section>
+  <main class="page-container">
+    <p class="notice error" th:if="${error}" th:text="${error}"></p>
+    <div class="section-heading">
+      <div>
+        <h2>Nuestros hoteles</h2>
+        <p>Elige un hotel para consultar sus habitaciones y precios.</p>
+      </div>
+    </div>
+    <p th:if="${hoteles.isEmpty()}">Todavía no hay hoteles disponibles.</p>
+    <div class="hotel-grid">
+      <article class="hotel-card" th:each="hotel : ${hoteles}" th:if="${hotel.estado or esAdmin}">
+        <div class="hotel-content">
+          <span class="hotel-location" th:text="${hotel.ubicacion}"></span>
+          <h3 th:text="${hotel.nombre}"></h3>
+          <p th:text="${'Hotel de ' + hotel.categoria + ' estrellas'}"></p>
+          <span class="status" th:if="${!hotel.estado}">Fuera de servicio</span>
+          <div class="room-preview">
+            <div th:each="habitacion : ${habitaciones}"
+              th:if="${habitacion.hotel != null and habitacion.hotel.id == hotel.id and habitacion.estado}">
+              <span th:text="${'Habitación ' + habitacion.numero + ' · ' + habitacion.tipo}"></span>
+              <strong th:text="${habitacion.precioPorNoche + ' € / noche'}"></strong>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="button" th:href="@{/catalogo(hotelId=${hotel.id})}">Ver habitaciones</a>
+            <a class="button button-outline" th:if="${esAdmin}" th:href="@{/hoteles/editar/{id}(id=${hotel.id})}">Editar
+              hotel</a>
+            <form th:if="${esAdmin}" th:action="@{/hoteles/eliminar/{id}(id=${hotel.id})}" method="post"><button
+                class="button button-danger" type="submit">Eliminar</button></form>
+          </div>
+        </div>
+      </article>
+    </div>
+    <section class="admin-panel" th:if="${esAdmin}">
+      <div class="section-heading">
+        <div>
+          <h2>Administrar hoteles</h2>
+          <p>Solo visible para administradores.</p>
+        </div><a class="button button-outline" th:href="@{/gestion-habitaciones}">Gestionar habitaciones</a>
+      </div>
+      <form class="form-grid" th:action="@{/hoteles/guardar}" method="post">
+        <label>ID<input type="number" name="id" min="1" required></label>
+        <label>Nombre<input type="text" name="nombre" required></label>
+        <label>Ubicación<input type="text" name="ubicacion" required></label>
+        <label>Categoría (1-5)<input type="number" name="categoria" min="1" max="5" required></label>
+        <label class="checkbox-field"><input type="checkbox" name="estado" value="true" checked> Hotel activo</label>
+        <button class="button" type="submit">Crear hotel</button>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer">Costa Clara · Reserva tu estancia fácilmente</footer>
+</body>
+
+</html>

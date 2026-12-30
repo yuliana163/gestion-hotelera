@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Administración | Costa Clara</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="page-container">
+    <h1>Panel de administración</h1>
+    <p>Gestiona los hoteles, las habitaciones, los usuarios y las reservas de Costa Clara.</p>
+    <!-- Accesos a las páginas de administración existentes -->
+    <div class="hotel-grid">
+        <article class="hotel-card">
+            <div class="hotel-content">
+                <h2>Hoteles</h2>
+                <p>Añadir, editar y eliminar hoteles.</p>
+                <a class="button" th:href="@{/}">Gestionar hoteles</a>
+            </div>
+        </article>
+        <article class="hotel-card">
+            <div class="hotel-content">
+                <h2>Habitaciones</h2>
+                <p>Añadir, editar y eliminar habitaciones.</p>
+                <a class="button" th:href="@{/gestion-habitaciones}">Gestionar habitaciones</a>
+            </div>
+        </article>
+        <article class="hotel-card">
+            <div class="hotel-content">
+                <h2>Usuarios</h2>
+                <p>Consultar, activar y desactivar usuarios.</p>
+                <a class="button" th:href="@{/admin/usuarios}">Gestionar usuarios</a>
+            </div>
+        </article>
+        <article class="hotel-card">
+            <div class="hotel-content">
+                <h2>Reservas</h2>
+                <p>Consultar reservas y cambiar sus estados.</p>
+                <a class="button" th:href="@{/admin/reservas}">Gestionar reservas</a>
+            </div>
+        </article>
+    </div>
+    <br>
+    <a th:href="@{/}">Volver al inicio</a>
+</main>
+<footer class="site-footer">COSTA CLARA Hotels · Una estancia para recordar</footer>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Detalle de habitación | Costa Clara</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="page-container">
+    <h1>Detalle de habitación</h1>
+    <h2 th:text="${habitacion.hotel.nombre}"></h2>
+    <p><strong>Ubicación:</strong> <span th:text="${habitacion.hotel.ubicacion}"></span></p>
+    <p><strong>Habitación:</strong> <span th:text="${habitacion.numero}"></span></p>
+    <p><strong>Tipo:</strong> <span th:text="${habitacion.tipo}"></span></p>
+    <p><strong>Capacidad máxima:</strong> <span th:text="${habitacion.capacidadMaxima}"></span> huéspedes</p>
+    <p><strong>Precio por noche:</strong> <span th:text="${habitacion.precioPorNoche}"></span> €</p>
+    <p><strong>Descripción:</strong> <span th:text="${habitacion.descripcion}"></span></p>
+    <a class="button" th:href="@{/reservas/nueva/{id}(id=${habitacion.id})}">Reservar habitación</a>
+    <a class="button button-outline" th:href="@{/catalogo}">Volver al catálogo</a>
+</main>
+<footer class="site-footer">COSTA CLARA Hotels · Una estancia para recordar</footer>
+</body>
+</html>

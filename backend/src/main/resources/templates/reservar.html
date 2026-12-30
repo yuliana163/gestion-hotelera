@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Reservar habitación</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="page-container">
+
+<h1>RESERVAR HABITACIÓN</h1>
+
+<p th:if="${error}" th:text="${error}"></p>
+
+<h2>Datos de la habitación</h2>
+
+<p>
+    Hotel:
+    <span th:text="${habitacion.hotel.nombre}"></span>
+</p>
+
+<p>
+    Habitación:
+    <span th:text="${habitacion.numero}"></span>
+</p>
+
+<p>
+    Tipo:
+    <span th:text="${habitacion.tipo}"></span>
+</p>
+
+<p>
+    Precio por noche:
+    <span th:text="${habitacion.precioPorNoche}"></span> €
+</p>
+
+<!-- Formulario para crear una reserva -->
+<form th:action="@{/reservas/guardar}" method="post">
+
+    <input type="hidden"
+           name="habitacionId"
+           th:value="${habitacion.id}">
+
+    <label>Fecha de entrada:</label>
+    <input type="date" name="fechaEntrada" required>
+    <br><br>
+
+    <label>Fecha de salida:</label>
+    <input type="date" name="fechaSalida" required>
+    <br><br>
+
+    <label>Número de huéspedes:</label>
+    <input type="number"
+           name="numeroHuespedes"
+           min="1"
+           th:attr="max=${habitacion.capacidadMaxima}"
+           required>
+    <br><br>
+
+    <button type="submit">Confirmar reserva</button>
+
+</form>
+
+<br>
+<a th:href="@{/catalogo}">Volver al catálogo</a>
+
+</main>
+<footer class="site-footer">COSTA CLARA Hotels · Una estancia para recordar</footer>
+</body>
+</html>
